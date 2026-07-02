@@ -1,0 +1,74 @@
+# Redrob Hackathon — Submission Metadata
+# =============================================================================
+
+team_name: "NeuralRank"
+
+primary_contact:
+  name: "Madhu"
+  email: "madhu@gmail.com"
+  phone: "+91-9984728322"
+
+team_members:
+  - name: "Teja"
+    email: "Teja@gmail.com"
+    role: "ML Engineer"
+
+# =============================================================================
+# Code and reproducibility
+# =============================================================================
+github_repo: "https://github.com/Madhu2312/redrob-ai-ranker"
+
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# =============================================================================
+# Compute environment
+# =============================================================================
+compute:
+  platform: "Windows 11"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.14.2"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# =============================================================================
+# AI tools declaration
+# =============================================================================
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Claude for architecture discussion, code review, and debugging.
+  Used Copilot for autocomplete. No candidate data was fed to any LLM.
+  All ranking logic is deterministic and runs locally without any API calls.
+
+# =============================================================================
+# Approach summary
+# =============================================================================
+methodology_summary: |
+  5-layer scoring pipeline with explicit honeypot detection. Career trajectory
+  analysis uses concept-based semantic matching on job descriptions (not just
+  title/skill keywords). Trust-weighted skill matching penalizes keyword stuffing
+  by cross-referencing endorsements, duration, and assessment scores against
+  proficiency claims. Behavioral signals (response rate, recency, notice period)
+  act as an availability multiplier. Honeypot detector catches 5 distinct trap
+  patterns: title-skills paradox, keyword stuffing, title-description mismatch,
+  non-tech career inflation, and consulting-lifer penalty. The core ranking engine
+  runs entirely on Python's standard library. FastAPI and Uvicorn are used only 
+  for the optional interactive dashboard. Runtime ~351 seconds for approximately
+  100K candidates on CPU.
+
+# =============================================================================
+# Declarations
+# =============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

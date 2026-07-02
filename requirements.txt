@@ -1,0 +1,18 @@
+# ==========================================================
+# NeuralRank – AI Candidate Ranking Engine
+# Redrob Data & AI Challenge
+# ==========================================================
+#
+# Core Ranking Engine:
+# - Uses only the Python standard library.
+# - No GPU, no external APIs, no internet access required.
+#
+# Optional Dashboard:
+# - FastAPI is only required to run the interactive dashboard.
+#
+# Python Version:
+# Python 3.9+
+# ==========================================================
+
+fastapi>=0.115.0
+uvicorn>=0.35.0
